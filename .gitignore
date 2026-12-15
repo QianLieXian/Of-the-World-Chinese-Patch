@@ -1,0 +1,9 @@
+*.gb
+*.gbc
+*.sav
+*.srm
+*.ttf
+*.zip
+__pycache__/
+build/
+.venv/
