@@ -1,0 +1,13 @@
+[
+  {
+    "id": "zh-cn",
+    "label": "简体中文 (v1.0.0)",
+    "sha256": "65f236d027693f489f928aa1cc15125c93802e38de5ea57c08b2092db4e4e7a7"
+  },
+  {
+    "id": "zh-hant",
+    "label": "繁體中文（測試版）",
+    "sha256": "7113c4da7f026e3554451d3878a02b2e2eff7179f193a3d5d09d4fb33e7a70ad",
+    "font_sha256": "e860bd13ce216b8a79a7a2872272adcd4b5967bfb4789e2c146ed286342d3852"
+  }
+]
