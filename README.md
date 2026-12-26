@@ -6,6 +6,52 @@
 
 本补丁将 Temmie Chang 的《Of The World》GBC 版翻译为简体中文。请自行下载原作。仓库仅提供差分补丁、译文、构建代码和效果截图。
 
+## 多语言翻译 · Language patches
+
+[多语言下载 / Download V1.6.6](https://github.com/QianLieXian/Of-the-World-Chinese-Patch/releases/tag/v0.2.0-i18n) · [安装说明 / Installation](multilingual/README.md)
+
+一个 Windows BAT 选择语言，所有补丁共用同一个下载包。简体中文原版补丁不变；新增译文均为测试版。请自备原版 ROM。
+
+### 繁體中文
+
+Game Boy Color 版的非官方繁體中文測試補丁，包含對白、選單及圖中文字。[實機截圖](docs/gameplay-zh-hant.png)
+
+### English (original)
+
+The original English Game Boy Color release is [available from Temmie on itch.io](https://tuyoki.itch.io/of-the-world). The English option does not patch your ROM.
+
+### 日本語訳
+
+Game Boy Color 版の非公式日本語パッチ（試験翻訳）。会話・メニュー・画像内の文字に対応。 [截图 / Screenshot](docs/gameplay-ja.png)
+
+### 한국어 번역
+
+게임보이 컬러판의 비공식 한국어 패치입니다. 대사, 메뉴, 이미지 글자를 번역한 시험판입니다. [截图 / Screenshot](docs/gameplay-ko.png)
+
+### Traduction française
+
+Patch français non officiel et expérimental pour la version Game Boy Color : dialogues, menus et textes des graphismes. [截图 / Screenshot](docs/gameplay-fr.png)
+
+### Traducción al español
+
+Parche experimental no oficial para Game Boy Color: diálogos, menús y textos de los gráficos. [截图 / Screenshot](docs/gameplay-es.png)
+
+### Русский перевод
+
+Неофициальный пробный русификатор для Game Boy Color: диалоги, меню и надписи на изображениях. [截图 / Screenshot](docs/gameplay-ru.png)
+
+### Deutsche Übersetzung
+
+Inoffizieller deutscher Testpatch für die Game-Boy-Color-Version mit Dialogen, Menüs und Grafiktexten. [截图 / Screenshot](docs/gameplay-de.png)
+
+### Tradução em português do Brasil
+
+Patch de tradução experimental e não oficial para Game Boy Color, com diálogos, menus e textos em imagens. [截图 / Screenshot](docs/gameplay-pt-br.png)
+
+### Türkçe yama
+
+Game Boy Color sürümü için resmî olmayan deneme çevirisi: diyaloglar, menüler ve görsellerdeki yazılar. [截图 / Screenshot](docs/gameplay-tr.png)
+
 ## 三步开始游戏
 
 1. 在 [itch.io 原作页面](https://tuyoki.itch.io/of-the-world) 点 **Download Now**，选择 **of-the-world_V1.6.6.gbc**。作者可能更新文件，支持范围以文末的 SHA-256 为准。
@@ -70,3 +116,19 @@ python build.py of-the-world.gbc fusion-pixel-8px-monospaced-zh_hans.ttf --check
 原作与美术归 Temmie Chang 及相应权利人所有。请通过 [temmie 的 itch.io 主页](https://tuyoki.itch.io/) 支持作者。此为非官方玩家汉化项目。
 
 像素字体来自 [缝合像素字体 Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)。字体及其来源许可见 [OFL](font/OFL.txt) 和 [LICENSES](font/LICENSES)。
+
+![日本語，PyBoy 實際畫面](docs/gameplay-ja.png)
+
+![한국어，PyBoy 實際畫面](docs/gameplay-ko.png)
+
+![Français，PyBoy 實際畫面](docs/gameplay-fr.png)
+
+![Español，PyBoy 實際畫面](docs/gameplay-es.png)
+
+![Русский，PyBoy 實際畫面](docs/gameplay-ru.png)
+
+![Deutsch，PyBoy 實際畫面](docs/gameplay-de.png)
+
+![Português (Brasil)，PyBoy 實際畫面](docs/gameplay-pt-br.png)
+
+![Türkçe，PyBoy 實際畫面](docs/gameplay-tr.png)

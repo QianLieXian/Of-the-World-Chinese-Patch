@@ -43,11 +43,34 @@ for fid, code in maps.items():
         assert actual == expected, ("glyph", fid, char)
 assert len(d) == len(orig) == 2097152
 assert sum(d[:334]+d[336:]) & 65535 == int.from_bytes(d[334:336], "big")
+from pathlib import Path
+from functools import lru_cache
+def tile_ptr(j):
+    return (d[j] - 1) * 16384 + int.from_bytes(d[j+1:j+3], "little")
+@lru_cache(maxsize=65536)
+def tile_read(f,q):
+    offsets = 16*q+f+2
+    return bytes(255-85*((d[offsets+y]>>x & 1) + 2*(d[offsets+y+1]>>x & 1))
+                 for y in range(0,16,2) for x in range(7,-1,-1))
+verified_art = 0
+for n,(addr,w,h,a,b,c,e) in enumerate(A):
+    path = Path(f"g{n}.png")
+    if not path.exists(): continue
+    expected = Image.open(path).convert("L")
+    main,supp = tile_ptr(addr+2),tile_ptr(addr+5)
+    for i in range(w*h):
+        f = supp if d[e+i]&8 else main
+        q = d[c+i]
+        if q >= 192: q += int.from_bytes(d[f:f+2],"little")-256
+        x,y = i%w*8,i//w*8
+        assert tile_read(f,q) == expected.crop((x,y,x+8,y+8)).tobytes(), ("art readback",n,x,y)
+    verified_art += 1
+assert verified_art == cnt
 import json
 with open("qa.json", "w", encoding="utf8") as f:
     json.dump({"unique_dialogue":len(D),"ordinary_dialogue_occurrences":len(R),
                "extra_records":len(todo)-len(R),"extra_groups_scanned":len(seen),
-               "font_banks":len(groups),"backgrounds":cnt,"title_buttons":2,
+               "font_banks":len(groups),"backgrounds":cnt,"art_readback":verified_art,"title_buttons":2,
                "target_sha256":hashlib.sha256(d).hexdigest()}, f)
 """
 
@@ -70,7 +93,7 @@ def checked_rom(path: Path) -> bytes:
     return source
 
 
-def localize_compiler(ui: dict[str, str]) -> str:
+def localize_compiler(ui: dict[str, str], font_style: str | None, long_text: bool, tile_banks: bool, wider_ending: bool) -> str:
     code = ast.parse((REPO / "src/compile_rom.py").read_text(encoding="utf8"))
     used = set()
 
@@ -84,7 +107,30 @@ def localize_compiler(ui: dict[str, str]) -> str:
     code = Locale().visit(code)
     if used != set(ui):
         raise ValueError(f"Unused graphic or menu labels: {sorted(set(ui)-used)!r}")
-    return ast.unparse(code) + "\n" + QA
+    source, checks = ast.unparse(code), QA
+    if font_style == "latin-vwf":
+        from compact_latin import inject
+        source, checks = inject(source, checks)
+    else:
+        old = "tile = Image.new('L', (width or len(t) * 8, 8), bg)"
+        assert source.count(old) == 1
+        source = source.replace(old, "assert width is None or len(t) * 8 <= width, ('art text overflow', n, t, width)\n        " + old)
+    if tile_banks:
+        assert source.count("if n in (57, 177):") == 2
+        source = source.replace("if n in (57, 177):", "if n in (57, 59, 177):")
+        old = "pos = (118 if n == 57 else 119) * 16384"
+        assert source.count(old) == 1
+        source = source.replace(old, "pos = {57:118, 59:120, 177:119}[n] * 16384\n            assert f == a and not any(v & 8 for v in orig[e:e+w*h])\n            assert not any(v >= 192 for v in orig[c:c+w*h])\n            assert d[pos:pos+16384] == b'\\xff' * 16384")
+        from tile_spill import inject
+        source = inject(source)
+    if wider_ending:
+        old = "im.getpixel((32, 48)), 24)"
+        assert source.count(old) == 1
+        source = source.replace(old, "im.getpixel((32, 48)), 40)")
+    if long_text:
+        from relocate_text import inject
+        source, checks = inject(source, checks)
+    return source + "\n" + checks
 
 
 def build(rom: Path, font: Path, lang: str, out: Path, check: bool):
@@ -114,7 +160,7 @@ def build(rom: Path, font: Path, lang: str, out: Path, check: bool):
         (tmp/"of-the-world.gbc").write_bytes(src)
         (tmp/"font.ttf").write_bytes(font_blob)
         (tmp/"zh.tsv").write_text(dialogue, encoding="utf8")
-        (tmp/"compile_rom.py").write_text(localize_compiler(ui), encoding="utf8")
+        (tmp/"compile_rom.py").write_text(localize_compiler(ui, version.get("font_style"), version.get("long_text",False), version.get("tile_banks",False), version.get("wider_ending",False)), encoding="utf8")
         for f in ("extract.py", "scan.py"):
             shutil.copyfile(REPO/"src"/f, tmp/f)
         for f in ("scan.py", "compile_rom.py"):
@@ -136,7 +182,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("rom",type=Path)
     parser.add_argument("font",type=Path)
-    parser.add_argument("language",choices=["zh-hant"])
+    parser.add_argument("language")
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--check",action="store_true")
     a=parser.parse_args()

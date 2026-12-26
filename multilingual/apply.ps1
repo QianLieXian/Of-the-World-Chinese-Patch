@@ -43,8 +43,9 @@ try {
     }
     if (-not $seen.ContainsKey($Language)) { throw "Unknown language: $Language" }
     $variant = $seen[$Language]
+    $originalOnly = ($variant.id -eq 'en') -and ($variant.PSObject.Properties['original']) -and ($variant.original -is [bool]) -and $variant.original
     $patchPath = Join-Path $PSScriptRoot ('patches\{0}.gz' -f $variant.id)
-    if (-not (Test-Path -LiteralPath $patchPath -PathType Leaf)) { throw 'Missing patch data. Extract the whole ZIP.' }
+    if (-not $originalOnly -and -not (Test-Path -LiteralPath $patchPath -PathType Leaf)) { throw 'Missing patch data. Extract the whole ZIP.' }
 
     if (-not $Folder) {
         if ($env:OS -eq 'Windows_NT') {
@@ -71,6 +72,10 @@ try {
     }
     if ($matches.Count -eq 0) { throw 'No supported original V1.6.6 ROM found. Check the version and extract the .gbc first.' }
     if ($matches.Count -gt 1) { throw 'More than one supported original found. Put one copy in a separate folder.' }
+    if ($originalOnly) {
+        Write-Host ('English is already in the original. Open: {0}' -f $matches[0].FullName) -ForegroundColor Green
+        exit 0
+    }
     $bytes = [IO.File]::ReadAllBytes($matches[0].FullName)
     $actual = Get-ByteHash $bytes
     if ($bytes.Length -eq $romLength -and $actual -eq $webHash) {

@@ -9,5 +9,82 @@
     "label": "繁體中文（測試版）",
     "sha256": "7113c4da7f026e3554451d3878a02b2e2eff7179f193a3d5d09d4fb33e7a70ad",
     "font_sha256": "e860bd13ce216b8a79a7a2872272adcd4b5967bfb4789e2c146ed286342d3852"
+  },
+  {
+    "id": "en",
+    "label": "English (original; no patch)",
+    "sha256": "d8445f1d8bae56300a263c2feaa7778dae49fe43c5732f4f820fb24ecc93c716",
+    "original": true
+  },
+  {
+    "id": "ja",
+    "label": "日本語（試験翻訳）",
+    "sha256": "5cf24bc56ef599780e87f9665ba677862064b09f113c5292bf76d5fb4f5f2979",
+    "font_sha256": "00934accd1a60d401774c1d578e23bd4587879b6e20699f2875bfb3799a6d5b3",
+    "long_text": true,
+    "tile_banks": true
+  },
+  {
+    "id": "ko",
+    "label": "한국어 (시험 번역)",
+    "sha256": "3faac474ff72bdec69e84927c91a7e6e3d296c1046de3986d229d9913df09bfc",
+    "font_sha256": "05d5547ff1f208b6ba7d24cb281939e8458640d643cc89bfc49ca48817df99e4",
+    "long_text": true,
+    "tile_banks": true
+  },
+  {
+    "id": "fr",
+    "label": "Français (traduction expérimentale)",
+    "sha256": "ed93e3cc8d084f074ec5beaca2c50c7d0f018fb055786efb56294d3e3ae1f7f2",
+    "font_sha256": "d0750186bf2e6e694ff0cb788f838502b8cdef3a38be4a3e9adf137a46a9f4f7",
+    "font_style": "latin-vwf",
+    "long_text": true,
+    "tile_banks": true
+  },
+  {
+    "id": "es",
+    "label": "Español (traducción experimental)",
+    "sha256": "3f9df41095378a0a47ad7e875dc75acc4ae1bbc72dd9bb464cd7531e7f47d62d",
+    "font_sha256": "d0750186bf2e6e694ff0cb788f838502b8cdef3a38be4a3e9adf137a46a9f4f7",
+    "font_style": "latin-vwf",
+    "long_text": true,
+    "tile_banks": true
+  },
+  {
+    "id": "ru",
+    "label": "Русский (пробный перевод)",
+    "sha256": "fef18b8b706fb574c38fc20a3ad7697be7b7cdecdcda5b0f2cfb5c5e0d65b0c0",
+    "font_sha256": "7b2828f229bf55ce637dfe4048a4cb69f8238544cf43924303352117c10f3162",
+    "font_style": "latin-vwf",
+    "long_text": true,
+    "tile_banks": true,
+    "wider_ending": true
+  },
+  {
+    "id": "de",
+    "label": "Deutsch (Testübersetzung)",
+    "sha256": "f29ae00692173cf493e45cb2784a41ffffae2a1e504c24b42e079ba0437e059e",
+    "font_sha256": "d0750186bf2e6e694ff0cb788f838502b8cdef3a38be4a3e9adf137a46a9f4f7",
+    "font_style": "latin-vwf",
+    "long_text": true,
+    "tile_banks": true
+  },
+  {
+    "id": "pt-br",
+    "label": "Português do Brasil (tradução de teste)",
+    "sha256": "81423dc2a391fb200dc3c4b60abfbdbeaf96ebbca2261dbf60e4e20e1c5665a6",
+    "font_sha256": "d0750186bf2e6e694ff0cb788f838502b8cdef3a38be4a3e9adf137a46a9f4f7",
+    "font_style": "latin-vwf",
+    "long_text": true,
+    "tile_banks": true
+  },
+  {
+    "id": "tr",
+    "label": "Türkçe (deneme çevirisi)",
+    "sha256": "c7072d0c3a393d6f813dabd97617e8a2355d68cdf65097b2f1454da5c0b7f6cc",
+    "font_sha256": "d0750186bf2e6e694ff0cb788f838502b8cdef3a38be4a3e9adf137a46a9f4f7",
+    "font_style": "latin-vwf",
+    "long_text": true,
+    "tile_banks": true
   }
 ]

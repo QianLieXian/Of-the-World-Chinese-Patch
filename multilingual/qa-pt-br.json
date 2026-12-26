@@ -1,0 +1,12 @@
+{
+  "unique_dialogue": 2318,
+  "ordinary_dialogue_occurrences": 2591,
+  "extra_records": 64,
+  "extra_groups_scanned": 40,
+  "font_banks": 1,
+  "backgrounds": 186,
+  "art_readback": 186,
+  "title_buttons": 2,
+  "relocated_records": 625,
+  "target_sha256": "81423dc2a391fb200dc3c4b60abfbdbeaf96ebbca2261dbf60e4e20e1c5665a6"
+}
